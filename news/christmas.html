@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html>
+  
+  <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Stenoip.com - Merry Christmas!</title>
+        <link rel="stylesheet" href="/css/articles.css">
+        <link rel="icon" href="/assets/stenoip_company_mini.png" type="image/png">
+        <meta content="Learn why Ringzauber Python is being retired for an all new browser coming this Christmas." name="description">
+    
+            <style>
+              .float-right {
+                float: right;
+                height: 200px;
+              }
+
+              .disclaimer {
+                margin-top: 5px;
+                font-style: italic;
+              }
+
+              @keyframes fall {
+                0% {
+                  transform: translateY(0) translateX(0);
+                }
+                50% {
+                  transform: translateY(50vh) translateX(15px);
+                }
+                100% {
+                  transform: translateY(110vh) translateX(-10px);
+                }
+              }
+    </style>
+
+  </head>
+<body>
+<div class="sticky-nav">
+            
+            <header>
+                <a href="/"><img src="/assets/stenoip_company_mini.png" class="logo" alt="Logo"></a>
+                <form class="search-box">
+                    <input placeholder="Search the Web" id="search-input">
+                    <button type="submit" id="search-btn">Q</button>
+                </form>
+            </header>
+            <div class="menu-bar">
+                <ol>
+                    <li><a href="https://stenoip.github.io/oodles">Oodles Metasearch</a></li>
+                    <li><a href="https://stenoip.github.io/ringzauber">Ringzauber Browser</a></li>
+                    <li><a href="https://stenoip.github.io/praterich">Praterich A.I</a></li>
+                    <li><a href="https://stenoip.github.io/privacy">Privacy and Policy</a></li>
+                    <li><a href="https://stenoip.github.io/terms">Terms</a></li>
+                    <li><a href="https://stenoip.github.io/news">News</a></li>
+                </ol>
+            </div>
+
+
+        </div>
+
+      
+
+        <div class="text-content-section">
+            <h2 class="section-heading">Merry Christmas!</h2>
+           
+       
+            <div class="products-grid">
+                <div class="product-card">
+                    <i>18th December 2026</i>
+                    
+               <iframe src="https://christmascountdown.to/embed/?frame=1" width="100%" height="220" style="border:0;max-width:520px" loading="lazy" title="Christmas Countdown"></iframe>
+
+
+                
+
+              
+            </div>
+    
+
+            <div class="bottom-info-grid">
+                <div class="info-block">
+                    <h3>Product support</h3>
+                    <h4>Stenoip Answers</h4>
+                    <p>Another glitch? <a href="answers.html">We have your answers!</a></p>
+                </div>
+
+                <div class="info-block">
+                    <h3>Popular downloads</h3>
+                    <p><a href="https://github.com/stenoip/Ringzauber">Ringzauber Python</a></p>
+                </div>
+
+               
+            </div>
+        
+        </div>
+
+        <footer>
+            &copy; Stenoip Company
+        </footer>
+          
+          <script>
+          // snow.js — falling snow for StenoKonnect Homepage(on Christmas and Winter only)
+
+(function () {
+    const snowContainer = document.createElement("div");
+    snowContainer.style.position = "fixed";
+    snowContainer.style.top = "0";
+    snowContainer.style.left = "0";
+    snowContainer.style.width = "100%";
+    snowContainer.style.height = "100%";
+    snowContainer.style.pointerEvents = "none";
+    snowContainer.style.overflow = "hidden";
+    snowContainer.style.zIndex = "9999";
+
+    document.body.appendChild(snowContainer);
+
+    function createSnowflake() {
+        const snow = document.createElement("div");
+        snow.innerHTML = "❄";
+        snow.style.position = "absolute";
+        snow.style.color = "white";
+        snow.style.fontSize = Math.random() * 10 + 10 + "px"; 
+        snow.style.left = Math.random() * window.innerWidth + "px";
+        snow.style.opacity = Math.random();
+        snow.style.animation = `fall ${5 + Math.random() * 7}s linear`;
+
+        snowContainer.appendChild(snow);
+
+        setTimeout(() => snow.remove(), 12000);
+    }
+
+    setInterval(createSnowflake, 150); // how much snow falls
+})();
+          </script>
+
+      
+       
+    </body>
+</html>
