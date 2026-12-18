@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Timeline</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 2rem;
+            background: radial-gradient(circle at center, oklch(64.661% 0.00557 146.126), oklch(36.887% 0.01072 145.536), oklch(0% 0 0));
+            color: rgb(209, 212, 212);
+            font-family: Arial, sans-serif;
+        }
+
+        canvas,
+        #defaultCanvas0,
+        .p5Canvas {
+            position: fixed !important;
+            inset: 0;
+            z-index: -1 !important;
+            pointer-events: none;
+        }
+
+        main {
+            position: relative;
+            z-index: 1;
+        }
+
+        .timeline {
+            display: flex;
+            gap: 1.5rem;
+            overflow-x: auto;
+            padding: 1rem 0 2rem;
+            scroll-snap-type: x mandatory;
+        }
+
+        .timeline-card {
+            flex: 0 0 min(82vw, 22rem);
+            overflow: hidden;
+            background-color: oklch(72% 0.22 45 / 0.85);
+            background:
+                radial-gradient(
+                    farthest-corner at bottom center,
+                    rgba(255, 220, 120, 0.75),
+                    transparent
+                ),
+                linear-gradient(
+                    to bottom,
+                    oklch(48% 0.24 32 / 0.82),
+                    oklch(72% 0.22 45 / 0.85)
+                );
+            border: 1px solid oklch(68% 0.23 38 / 0.85);
+            box-shadow: 0 4px 4px rgba(0, 0, 0, 0.4);
+            color: oklch(15% 0.1 140);
+            text-shadow: 0 2px 0.5em rgba(0, 0, 0, 0.2);
+            position: relative;
+            transition: all 300ms ease;
+            scroll-snap-align: start;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        .timeline-card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                120deg,
+                transparent 30%,
+                rgba(255, 255, 255, 0.35) 45%,
+                rgba(255, 255, 255, 0.05) 55%,
+                transparent 70%
+            );
+            
+            pointer-events: none;
+        }
+
+        .timeline-card::after {
+            content: "";
+            position: absolute;
+            top: 4%;
+            left: 0.75em;
+            width: calc(100% - 1.5em);
+            height: 40%;
+            background: linear-gradient(
+                to bottom,
+                rgba(255, 255, 255, 0.8),
+                rgba(255, 255, 255, 0.1)
+            );
+            border-radius: inherit;
+            border-radius: 24px;
+            transition: background 400ms ease;
+            pointer-events: none;
+        }
+
+        .timeline-card:hover,
+        .timeline-card:focus {
+            box-shadow: 0 6px 8px rgba(0, 0, 0, 0.4);
+            transform: translateY(-1px);
+        }
+
+        .timeline-card:active {
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+            transform: translateY(1px);
+        }
+
+        .timeline-card img {
+            display: block;
+            width: 100%;
+            aspect-ratio: 16 / 10;
+            object-fit: cover;
+        }
+
+        .timeline-card-content {
+            padding: 1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .timeline-card h2 {
+            margin-top: 0.5rem;
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <h1>SWC Timeline</h1>
+        <p>5th Anniversary of Stenoip.com. <i>Copyright 2021-2026 Stenoip Company</i></i></p>
+
+        <section class="timeline" aria-label="Timeline milestones">
+            <article class="timeline-card">
+                <img src="Screenshots/2021.png" loading="lazy">
+                <div class="timeline-card-content">
+                    <time datetime="2021">2021</time>
+                    <h2>Where it began</h2>
+                    <p>Add a short description of this milestone.</p>
+                </div>
+            </article>
+
+            <article class="timeline-card">
+                <img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="A team working together around a table" loading="lazy">
+                <div class="timeline-card-content">
+                    <time datetime="2022">2022-23</time>
+                    <h2>Website updates paused.</h2>
+                    <p>Add a short description of this milestone.</p>
+                </div>
+            </article>
+
+            <article class="timeline-card">
+                <img src="Screenshots/2024.png" alt="Colleagues collaborating on a project" loading="lazy">
+                <div class="timeline-card-content">
+                    <time datetime="2024">2024</time>
+                    <h2>Published</h2>
+                    <p>Add a short description of this milestone.</p>
+                </div>
+            </article>
+
+            <article class="timeline-card">
+                <img src="Screenshots/late2024.png" alt="Colleagues collaborating on a project" loading="lazy">
+                <div class="timeline-card-content">
+                    <time datetime="2025">2025</time>
+                    <h2>Move to Github</h2>
+                    <p>Add a short description of this milestone.</p>
+                </div>
+            </article>
+
+            <article class="timeline-card">
+                <img src="Screenshots/2025.png" alt="Colleagues collaborating on a project" loading="lazy">
+                <div class="timeline-card-content">
+                    <time datetime="2025">2025</time>
+                    <h2>The Praterich Era</h2>
+                    <p>Add a short description of this milestone.</p>
+                </div>
+            </article>
+
+            <article class="timeline-card">
+                <img src="Screenshots/today.png" alt="People sharing ideas during a meeting" loading="lazy">
+                <div class="timeline-card-content">
+                    <time datetime="2026">2026</time>
+                    <h2>Looking ahead</h2>
+                    <p>Add a short description of this milestone.</p>
+                </div>
+            </article>
+        </section>
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.4/p5.min.js"></script>
+    <script>
+        var timelineScroll = 0;
+        var isWebGL = false;
+        var movers = [];
+
+        function canUseWebGL() {
+            try {
+                var testCanvas = document.createElement('canvas');
+                return !!(window.WebGLRenderingContext && (
+                    testCanvas.getContext('webgl2') ||
+                    testCanvas.getContext('webgl') ||
+                    testCanvas.getContext('experimental-webgl')
+                ));
+            } catch (e) {
+                return false;
+            }
+        }
+
+        function initMovers() {
+            movers = [
+                {
+                    type: 'sphere',
+                    x: -windowWidth * 0.32,
+                    y: -windowHeight * 0.22,
+                    vx: 1.6,
+                    vy: 1.1,
+                    zOffset: 0,
+                    color: [70, 130, 180],
+                    rotSpeedX: 0.008,
+                    rotSpeedY: 0.01
+                },
+                {
+                    type: 'box',
+                    x: windowWidth * 0.28,
+                    y: -windowHeight * 0.18,
+                    vx: -1.4,
+                    vy: 1.5,
+                    zOffset: 150,
+                    color: [220, 150, 80],
+                    rotSpeedX: 0.009,
+                    rotSpeedY: 0.007
+                },
+                {
+                    type: 'cone',
+                    x: 0,
+                    y: windowHeight * 0.26,
+                    vx: 1.8,
+                    vy: -1.3,
+                    zOffset: 300,
+                    color: [100, 160, 130],
+                    rotSpeedX: 0.007,
+                    rotSpeedY: 0.009
+                },
+                {
+                    type: 'cylinder',
+                    x: -windowWidth * 0.18,
+                    y: windowHeight * 0.15,
+                    vx: 1.5,
+                    vy: -1.4,
+                    zOffset: 450,
+                    color: [175, 105, 165],
+                    rotSpeedX: 0.006,
+                    rotSpeedY: 0.011
+                },
+                {
+                    type: 'cylinder',
+                    x: windowWidth * 0.35,
+                    y: windowHeight * 0.12,
+                    vx: -1.7,
+                    vy: -1.2,
+                    zOffset: 600,
+                    color: [90, 175, 195],
+                    rotSpeedX: 0.01,
+                    rotSpeedY: 0.006
+                },
+                {
+                    type: 'prism',
+                    x: -windowWidth * 0.08,
+                    y: -windowHeight * 0.3,
+                    vx: 1.3,
+                    vy: 1.7,
+                    zOffset: 750,
+                    color: [215, 105, 95],
+                    rotSpeedX: 0.008,
+                    rotSpeedY: 0.008
+                }
+            ];
+        }
+
+        function setup() {
+            isWebGL = canUseWebGL();
+            var canvas = isWebGL
+                ? createCanvas(windowWidth, windowHeight, WEBGL)
+                : createCanvas(windowWidth, windowHeight);
+
+            canvas.attribute('aria-hidden', 'true');
+            canvas.style('position', 'fixed');
+            canvas.style('inset', '0');
+            canvas.style('z-index', '-1');
+            canvas.style('pointer-events', 'none');
+            noStroke();
+            initMovers();
+        }
+
+        function getZPosition(baseOffset, scrollAmount) {
+            var span = 900;
+            var raw = (baseOffset + scrollAmount * 0.8) % span;
+            if (raw < 0) raw += span;
+            return raw - 650;
+        }
+
+        function updateMover(m) {
+            m.vx += random(-0.06, 0.06);
+            m.vy += random(-0.06, 0.06);
+            m.vx = constrain(m.vx, -2.5, 2.5);
+            m.vy = constrain(m.vy, -2.5, 2.5);
+
+            m.x += m.vx;
+            m.y += m.vy;
+
+            var maxX = width * 0.48;
+            var maxY = height * 0.45;
+
+            if (m.x > maxX) { m.x = maxX; m.vx *= -1; }
+            if (m.x < -maxX) { m.x = -maxX; m.vx *= -1; }
+            if (m.y > maxY) { m.y = maxY; m.vy *= -1; }
+            if (m.y < -maxY) { m.y = -maxY; m.vy *= -1; }
+        }
+
+        function draw() {
+            clear();
+            var timeline = document.querySelector('.timeline');
+            timelineScroll = (window.pageYOffset || document.documentElement.scrollTop || 0) + (timeline ? timeline.scrollLeft : 0);
+
+            if (isWebGL) {
+                ambientLight(120);
+                directionalLight(220, 220, 220, 0.3, 0.6, -1);
+                pointLight(180, 180, 180, 0, 0, 400);
+            }
+
+            else {
+                
+            }
+
+            for (var i = 0; i < movers.length; i++) {
+                var m = movers[i];
+                updateMover(m);
+                var z = getZPosition(m.zOffset, timelineScroll);
+
+                if (isWebGL) {
+                    push();
+                    translate(m.x, m.y, z);
+                    rotateX(frameCount * m.rotSpeedX);
+                    rotateY(frameCount * m.rotSpeedY);
+                    ambientMaterial(m.color[0] * 0.35, m.color[1] * 0.35, m.color[2] * 0.35);
+                    specularMaterial(m.color[0], m.color[1], m.color[2]);
+                    shininess(15);
+                    if (m.type === 'sphere') {
+                        sphere(65);
+                    } else if (m.type === 'box') {
+                        box(95);
+                    } else if (m.type === 'cone') {
+                        cone(65, 110);
+                    } else if (m.type === 'cylinder') {
+                        cylinder(42, 105);
+                    } else if (m.type === 'prism') {
+                        cylinder(58, 105, 4);
+                    }
+                    pop();
+                } else {
+                    drawPseudo3D(z, m.x, m.y, m.type, m.color);
+                }
+            }
+        }
+
+        function drawPseudo3D(z, offsetX, offsetY, shape, rgb) {
+            var focal = 600;
+            var depth = Math.max(150, focal - z);
+            var scaleFactor = focal / depth;
+            var sx = width * 0.5 + offsetX * scaleFactor;
+            var sy = height * 0.5 + offsetY * scaleFactor;
+
+            push();
+            translate(sx, sy);
+            scale(scaleFactor);
+            rotate(frameCount * 0.006);
+            fill(rgb[0], rgb[1], rgb[2]);
+            if (shape === 'circle' || shape === 'sphere') {
+                circle(0, 0, 120);
+            } else if (shape === 'box') {
+                rectMode(CENTER);
+                rect(0, 0, 95, 95);
+            } else if (shape === 'cylinder') {
+                rectMode(CENTER);
+                rect(0, 0, 75, 105, 16);
+            } else {
+                triangle(-60, 55, 0, -55, 60, 55);
+            }
+            pop();
+        }
+
+        function windowResized() {
+            resizeCanvas(windowWidth, windowHeight);
+        }
+    </script>
+</body>
+</html>
