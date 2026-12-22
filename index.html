@@ -2,21 +2,19 @@
 <html>
 <head>
     <meta charset="utf-8">
-   <link rel="icon" type="image/png" href="swc.png">
-
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="swc.png">
     <title>Stenoip Wonder Computer (SWC)</title>
 </head>
 <body>
-  <style>
+    <style>
         body {
-            background-image: linear-gradient(to bottom, rgb(255, 191, 0) 25%,rgb(223, 169, 7), rgb(146, 111, 7));
+            background-image: linear-gradient(to bottom, rgb(255, 191, 0) 25%, rgb(223, 169, 7), rgb(146, 111, 7));
             margin: 0;
         }
 
         header h1 {
-            
             margin: 0;
-           
         }
 
         #logo {
@@ -45,22 +43,33 @@
             background-color: rgb(255, 191, 0);
             margin: 0;
         }
-        
+
         .classic h1 {
             margin: 0;
         }
-       
-        
+
         .story-title {
             font-family: "Comic Sans MS", cursive;
         }
-        
+
         .story-subtitle {
             font-family: "Palatino", serif;
         }
-        
+
         code {
             font-family: "Monaco", "Lucida Console", monospace;
+        }
+
+        .ceo-video {
+            width: 500px;
+            max-width: 100%;
+            height: 315px;
+            border: 0;
+        }
+
+        #search {
+            width: 70%;
+            box-sizing: border-box;
         }
 
         .launch-screen {
@@ -85,92 +94,129 @@
             left: 0;
             width: 100%;
             height: 100%;
-            object-fit: cover; /* Ensure video scales properly */
+            object-fit: cover;
             z-index: 10;
         }
+
         .skip-btn {
-        position: fixed;
-        bottom: 10px;
-        left: 10px;
-        z-index: 20;
-        padding: 8px 15px;
-        font-size: 14px;
-    }
+            position: fixed;
+            bottom: 10px;
+            left: 10px;
+            z-index: 20;
+            padding: 8px 15px;
+            font-size: 14px;
+        }
 
         #main-content {
             display: none;
         }
 
-       
-        
-    </style> 
-    
+        @media (max-width: 600px) {
+            body {
+                padding: 0 12px;
+            }
+
+            .launch-screen {
+                font-size: 20px;
+                padding: 16px;
+                box-sizing: border-box;
+            }
+
+            .story-title {
+                font-size: 26px;
+            }
+
+            a {
+                font-size: 16px;
+                display: inline-block;
+            }
+
+            a:hover {
+                font-size: 20px;
+            }
+
+            .ceo-video {
+                height: 220px;
+            }
+
+            #search {
+                width: 100%;
+                font-size: 16px;
+                padding: 8px;
+            }
+
+            #logo {
+                float: none;
+                display: block;
+                margin: 0 auto 8px auto;
+                height: 60px;
+            }
+        }
+    </style>
+
     <div class="launch-screen" id="launch-screen" onclick="startVideo()">
         Click to Launch
     </div>
 
-     <video id="intro-video" class="intro-video" autoplay playsinline muted>
+    <video id="intro-video" class="intro-video" autoplay playsinline muted>
         <source src="intro.mp4" type="video/mp4" />
         Your browser does not support the video tag.
     </video>
 
     <!-- Skip button -->
     <button class="skip-btn" id="skip-btn" onclick="skipVideo()">Skip Intro</button>
+
     <main id="main-content">
+        <section class="classic">
+            <header>
+                <h1 class="story-title">Stenoip Wonder Computer</h1>
+            </header>
+            <strong class="story-subtitle"><i>The 5th Anniversary</i></strong>
 
-        
-    <section class="classic">
-        <header>
-            
-            <h1 class="story-title"> Stenoip Wonder Computer </h1>
-        </header>
-    <strong class="story-subtitle"><i>The 5th Anniversary</i></strong>
+            <h3>Surprise of the day:</h3>
+            <a href="anniversary/timeline.html">Timeline of Stenoip.com</a>.
+            <a href="https://stenoip.com/news/christmas">Merry Christmas and Happy New Year</a>.
+           <a href="https://stenoip.com/news/2026-surprise-app">Surpise App</a>
 
+            <h3>Amazing Tools:</h3>
+            <ul>
+                <li><a href="https://www.khanacademy.org/computer-programming/mapo/4830084721590272">Mapo</a></li>
+                <li><a href="https://www.khanacademy.org/computer-programming/kompmasine/5718971723595776">Kompmasine(Calculator)</a></li>
+                <li><a href="https://www.euratlas.net/history/europe/2000/index.html">Europe history map(A.D 1 to A.D 2000)</a></li>
+            </ul>
+        </section>
 
-    
-    
-    <h3>Surprise of the day:</h3>
-        
-    
-    <a href="anniversary/timeline.html">Timeline of Stenoip.com</a>.   
-    <a href="https://stenoip.com/news/christmas">Merry Christmas and Happy New Year</a>.
-    <!-- <a href="https://stenoip.com/news/2026-surprise-app">Surpise App</a> -->
-    
- 
-    
-    <h3>Amazing Tools:</h3>
-<li><a href="https://www.khanacademy.org/computer-programming/mapo/4830084721590272">Mapo </a> </li>   
-<li> <a href="https://www.khanacademy.org/computer-programming/kompmasine/5718971723595776">Kompmasine(Calculator)</a>   </li>
-    <li><a href="https://www.euratlas.net/history/europe/2000/index.html">Europe history map(A.D 1 to A.D 2000)</a></li>
+        <h3>Extra: Video from the CEO</h3>
+        <iframe
+            class="ceo-video"
+            src="https://drive.google.com/file/d/14MW-piJfQE8EuK_E3mEprfGqlAurvgrr/preview"
+            title="Video from the CEO"
+            allow="autoplay"
+            allowfullscreen>
+        </iframe>
 
+        <h3>Other:</h3>
+        <ul id="more-programmers">
+            <li><a href="anniversary/2024.html">Stenoip Wonder Computer in late 2024</a>.</li>
+            <li><a href="https://stenoip.com/anniversary/first">See original</a></li>
+        </ul>
 
-    </section>
-    
-    
-    
-    <h3>Extra: Video from the CEO</h3>
-    <img src="wait_for_the_video.png" alt="Two children playing Pong on a large-scale monitor." width="500px"/>
-    
-    
-    <h3>Other:</h3>
-    <ul id="more-programmers">
-         
-   
-        
-      <a href="anniversary/2024.html">Stenoip Wonder Computer in late 2024</a>. 
+        <h3>Stenovids! Try it today! :</h3>
+        <a href="https://yonkerspublicschools-my.sharepoint.com/:p:/r/personal/909266_yonkerspublicschools_org/_layouts/15/Doc.aspx?sourcedoc=%7BAF6AE9C3-BC26-4DCD-B0B2-6D54E130CCB6%7D&file=Presentation6.pptx&action=edit&mobileredirect=true&DefaultItemOpen=1&login_hint=909266%40yonkerspublicschools_org&ct=1677686697192&wdOrigin=OFFICECOM-WEB.MAIN.REC&cid=a4f68372-caa5-4631-a2c0-a5d464704e37">StenoipVids</a>
 
- <a href="https://stenoip.com/anniversary/first">See original</a> 
- <h3>Stenovids! Try it today! :</h3>       
-    
-       
-    <a href="https://yonkerspublicschools-my.sharepoint.com/:p:/r/personal/909266_yonkerspublicschools_org/_layouts/15/Doc.aspx?sourcedoc=%7BAF6AE9C3-BC26-4DCD-B0B2-6D54E130CCB6%7D&file=Presentation6.pptx&action=edit&mobileredirect=true&DefaultItemOpen=1&login_hint=909266%40yonkerspublicschools.org&ct=1677686697192&wdOrigin=OFFICECOM-WEB.MAIN.REC&cid=a4f68372-caa5-4631-a2c0-a5d464704e37">StenoipVids</a>
-   
-    
-   <h3>Stenoip Encyclopedia </h3>
-    
-     <input type="text"  spellcheck="true" id="search" style="width: 70%" placeholder="Search Oodles">
+        <h3>Stenoip Encyclopedia</h3>
+        <input type="text" spellcheck="true" id="search" placeholder="Search Oodles">
 
-     <script>
+        <hr>
+        <footer>
+            <img src="swc.png" alt="Stenoip Wonder Computer Logo" id="logo">
+            <h6 style="text-align: center; font-size: 14px;">
+                Copyright 18/12/2021 (Stenoip Company) - 18/12/2026 all rights reserved
+            </h6>
+        </footer>
+    </main>
+
+    <script>
         var searchBox = document.getElementById('search');
 
         searchBox.addEventListener('input', function() {
@@ -185,220 +231,31 @@
             }
         });
 
-         function startVideo() {
-      const video = document.getElementById('intro-video');
-      video.muted = false;
-      document.getElementById('launch-screen').style.display = 'none';
-      video.style.display = 'block';
-    }
+        function startVideo() {
+            const video = document.getElementById('intro-video');
+            video.muted = false;
+            document.getElementById('launch-screen').style.display = 'none';
+            video.style.display = 'block';
+        }
 
-    // Skip video
-   function skipVideo() {
-    var video = document.getElementById('intro-video');
-    video.pause();
-    video.currentTime = 0;
-    video.style.display = 'none';
-    document.getElementById('main-content').style.display = 'block';
-    document.getElementById('launch-screen').style.display = 'none';
-    document.getElementById('skip-btn').style.display = 'none';
-    document.body.style.overflow = 'auto'; 
-}
+        function skipVideo() {
+            var video = document.getElementById('intro-video');
+            video.pause();
+            video.currentTime = 0;
+            video.style.display = 'none';
+            document.getElementById('main-content').style.display = 'block';
+            document.getElementById('launch-screen').style.display = 'none';
+            document.getElementById('skip-btn').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
 
-document.getElementById('intro-video').addEventListener('ended', function () {
-    document.getElementById('intro-video').style.display = 'none';
-    document.getElementById('main-content').style.display = 'block';
-    document.getElementById('launch-screen').style.display = 'none';
-    document.getElementById('skip-btn').style.display = 'none';
-    document.body.style.overflow = 'auto'; 
-});
-
-     </script>
-
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-<hr>   
-    <footer>
-    <img src ="swc.png" alt="Stenoip Wonder Computer Logo" id="logo">
-   <h6 style="text-align: center; font-size: 14px;">
-     Copyright 18/12/2021 (Stenoip Company) - 18/12/2026 all rights reserved
-   </h6>
-    </footer>
-    </ul>
-
-        </main>
+        document.getElementById('intro-video').addEventListener('ended', function() {
+            document.getElementById('intro-video').style.display = 'none';
+            document.getElementById('main-content').style.display = 'block';
+            document.getElementById('launch-screen').style.display = 'none';
+            document.getElementById('skip-btn').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        });
+    </script>
 </body>
 </html>
